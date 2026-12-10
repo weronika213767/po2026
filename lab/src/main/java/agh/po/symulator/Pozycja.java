@@ -19,5 +19,12 @@ public class Pozycja {
     public String getPozycja() {
         return "X: " + x + ", Y: " + y;
     }
+    public double getX() {
+        return x;
+    }
+
+    public double getY() {
+        return y;
+    }
 }
 
