@@ -1,0 +1,24 @@
+@startuml
+left to right direction
+
+actor "Operator" as Operator
+
+rectangle "Symulator sortowni paczek" {
+    usecase "Dodaj paczkę" as UC1
+    usecase "Wygeneruj paczki" as UC2
+    usecase "Wyświetl kolejkę" as UC3
+    usecase "Uruchom sortowanie" as UC4
+    usecase "Wyświetl zawartość ramp" as UC5
+    usecase "Wyświetl statystyki" as UC6
+    usecase "Resetuj symulację" as UC7
+}
+
+Operator -- UC1
+Operator -- UC2
+Operator -- UC3
+Operator -- UC4
+Operator -- UC5
+Operator -- UC6
+Operator -- UC7
+
+@enduml
