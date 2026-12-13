@@ -1,0 +1,146 @@
+@startuml
+
+skinparam classAttributeIconSize 0
+
+class Main {
+    +main(args: String[]): void
+}
+
+class Menu {
+    -sortingCenter: SortingCenter
+    +run(): void
+}
+
+class Package {
+    -id: String
+    -weight: double
+    -destination: Direction
+    -priority: boolean
+    +getId(): String
+    +getWeight(): double
+    +getDestination(): Direction
+    +isPriority(): boolean
+}
+
+enum Direction {
+    NORTH
+    SOUTH
+    EAST
+    WEST
+}
+
+class ConveyorBelt {
+    -packages: Queue<Package>
+    +addPackage(pkg: Package): boolean
+    +nextPackage(): Package
+    +getPackages(): List<Package>
+    +isEmpty(): boolean
+    +size(): int
+    +clear(): void
+}
+
+class Sensor {
+    +readPackage(pkg: Package): PackageData
+}
+
+class PackageData {
+    -weight: double
+    -destination: Direction
+    -priority: boolean
+    +getWeight(): double
+    +getDestination(): Direction
+    +isPriority(): boolean
+}
+
+class PackageGenerator {
+    +generate(): Package
+}
+
+class Ramp {
+    -name: String
+    -packages: List<Package>
+    +getName(): String
+    +addPackage(pkg: Package): boolean
+    +getPackages(): List<Package>
+    +getPackageCount(): int
+    +clear(): void
+}
+
+interface SortingRule {
+    +selectRamp(data: PackageData): Ramp
+}
+
+class PrioritySortingRule {
+    -priorityRamp: Ramp
+    +selectRamp(data: PackageData): Ramp
+}
+
+class WeightSortingRule {
+    -weightLimit: double
+    -heavyRamp: Ramp
+    +selectRamp(data: PackageData): Ramp
+}
+
+class DestinationSortingRule {
+    -ramps: Map<Direction, Ramp>
+    +selectRamp(data: PackageData): Ramp
+}
+
+class CompositeSortingRule {
+    -rules: List<SortingRule>
+    +selectRamp(data: PackageData): Ramp
+}
+
+class SortingCenter {
+    -conveyorBelt: ConveyorBelt
+    -sensor: Sensor
+    -packageGenerator: PackageGenerator
+    -sortingRule: SortingRule
+    -ramps: List<Ramp>
+    +addPackage(weight: double, destination: Direction, priority: boolean): boolean
+    +generatePackages(count: int): boolean
+    +getQueue(): List<Package>
+    +sortPackages(): int
+    +getRampContents(): Map
+    +getStatistics(): Statistics
+    +reset(): void
+}
+
+class Statistics {
+    -waitingPackages: int
+    -sortedPackages: int
+    +getWaitingPackages(): int
+    +getSortedPackages(): int
+}
+
+Main ..> Menu
+Menu --> SortingCenter
+
+SortingCenter *-- ConveyorBelt
+SortingCenter *-- Sensor
+SortingCenter *-- PackageGenerator
+SortingCenter *-- "1..*" Ramp
+SortingCenter --> SortingRule
+SortingCenter ..> Statistics
+
+ConveyorBelt o-- "0..*" Package
+Ramp o-- "0..*" Package
+
+Package --> Direction
+PackageData --> Direction
+Sensor ..> PackageData
+Sensor ..> Package
+PackageGenerator ..> Package
+
+SortingRule <|.. PrioritySortingRule
+SortingRule <|.. WeightSortingRule
+SortingRule <|.. DestinationSortingRule
+SortingRule <|.. CompositeSortingRule
+
+CompositeSortingRule o-- "1..*" SortingRule
+
+PrioritySortingRule --> Ramp
+WeightSortingRule --> Ramp
+DestinationSortingRule --> Ramp
+
+@enduml
