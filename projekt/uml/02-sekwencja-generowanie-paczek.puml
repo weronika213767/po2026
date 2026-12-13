@@ -1,0 +1,32 @@
+@startuml
+
+actor Operator
+boundary Menu
+control SortingCenter
+participant PackageGenerator
+participant ConveyorBelt
+
+Operator -> Menu: Wybierz generowanie paczek
+Menu --> Operator: Poproś o liczbę paczek
+Operator -> Menu: Podaj liczbę paczek
+Menu -> SortingCenter: generatePackages(count)
+
+alt Poprawna liczba paczek
+
+    loop Dla każdej paczki
+        SortingCenter -> PackageGenerator: generate()
+        PackageGenerator --> SortingCenter: Losowa paczka
+        SortingCenter -> ConveyorBelt: addPackage(package)
+    end
+
+    SortingCenter --> Menu: Sukces
+    Menu --> Operator: Paczki zostały wygenerowane
+
+else Niepoprawna liczba paczek
+
+    SortingCenter --> Menu: Błąd danych
+    Menu --> Operator: Wyświetl komunikat o błędzie
+
+end
+
+@enduml

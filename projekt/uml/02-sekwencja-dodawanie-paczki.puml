@@ -1,0 +1,26 @@
+@startuml
+
+actor Operator
+boundary Menu
+control SortingCenter
+entity Package
+participant ConveyorBelt
+
+Operator -> Menu: Wybierz dodawanie paczki
+Menu --> Operator: Poproś o dane paczki
+Operator -> Menu: Podaj wagę, kierunek, priorytet
+Menu -> SortingCenter: addPackage(weight, destination, priority)
+
+alt Poprawne dane
+    create Package
+    SortingCenter -> Package: Utwórz paczkę
+    SortingCenter -> ConveyorBelt: addPackage(package)
+    ConveyorBelt --> SortingCenter: Potwierdzenie
+    SortingCenter --> Menu: Sukces
+    Menu --> Operator: Paczka została dodana
+else Niepoprawne dane
+    SortingCenter --> Menu: Błąd danych
+    Menu --> Operator: Wyświetl komunikat o błędzie
+end
+
+@enduml

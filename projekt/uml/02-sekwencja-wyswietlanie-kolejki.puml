@@ -1,0 +1,20 @@
+@startuml
+
+actor Operator
+boundary Menu
+control SortingCenter
+participant ConveyorBelt
+
+Operator -> Menu: Wybierz wyświetlanie kolejki
+Menu -> SortingCenter: getQueue()
+SortingCenter -> ConveyorBelt: getPackages()
+ConveyorBelt --> SortingCenter: Lista paczek
+SortingCenter --> Menu: Lista paczek
+
+alt Kolejka nie jest pusta
+    Menu --> Operator: Wyświetl dane paczek
+else Kolejka jest pusta
+    Menu --> Operator: Brak paczek w kolejce
+end
+
+@enduml

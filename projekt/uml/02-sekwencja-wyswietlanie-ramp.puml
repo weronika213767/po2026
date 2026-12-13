@@ -1,0 +1,19 @@
+@startuml
+
+actor Operator
+boundary Menu
+control SortingCenter
+participant Ramp
+
+Operator -> Menu: Wybierz wyświetlanie ramp
+Menu -> SortingCenter: getRampContents()
+
+loop Dla każdej rampy
+    SortingCenter -> Ramp: getPackages()
+    Ramp --> SortingCenter: Lista paczek
+end
+
+SortingCenter --> Menu: Zawartość wszystkich ramp
+Menu --> Operator: Wyświetl zawartość ramp
+
+@enduml

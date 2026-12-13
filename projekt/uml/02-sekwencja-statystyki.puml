@@ -1,0 +1,24 @@
+@startuml
+
+actor Operator
+boundary Menu
+control SortingCenter
+participant ConveyorBelt
+participant Ramp
+
+Operator -> Menu: Wybierz statystyki
+Menu -> SortingCenter: getStatistics()
+
+SortingCenter -> ConveyorBelt: size()
+ConveyorBelt --> SortingCenter: Liczba oczekujących paczek
+
+loop Dla każdej rampy
+    SortingCenter -> Ramp: getPackageCount()
+    Ramp --> SortingCenter: Liczba posortowanych paczek
+end
+
+SortingCenter -> SortingCenter: Oblicz statystyki
+SortingCenter --> Menu: Wyniki statystyk
+Menu --> Operator: Wyświetl statystyki
+
+@enduml

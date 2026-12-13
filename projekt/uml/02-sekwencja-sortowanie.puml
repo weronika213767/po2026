@@ -1,0 +1,33 @@
+@startuml
+
+actor Operator
+boundary Menu
+control SortingCenter
+participant ConveyorBelt
+participant Sensor
+participant SortingRule
+participant Ramp
+
+Operator -> Menu: Wybierz sortowanie
+Menu -> SortingCenter: sortPackages()
+
+loop Dopóki kolejka nie jest pusta
+
+    SortingCenter -> ConveyorBelt: nextPackage()
+    ConveyorBelt --> SortingCenter: Paczka
+
+    SortingCenter -> Sensor: readPackage(package)
+    Sensor --> SortingCenter: Dane paczki
+
+    SortingCenter -> SortingRule: selectRamp(data)
+    SortingRule --> SortingCenter: Wybrana rampa
+
+    SortingCenter -> Ramp: addPackage(package)
+    Ramp --> SortingCenter: Potwierdzenie
+
+end
+
+SortingCenter --> Menu: Liczba posortowanych paczek
+Menu --> Operator: Wyświetl wynik sortowania
+
+@enduml

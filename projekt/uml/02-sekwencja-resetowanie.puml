@@ -1,0 +1,30 @@
+@startuml
+
+actor Operator
+boundary Menu
+control SortingCenter
+participant ConveyorBelt
+participant Ramp
+
+Operator -> Menu: Wybierz resetowanie
+Menu --> Operator: Poproś o potwierdzenie
+
+alt Operator potwierdza
+    Operator -> Menu: Potwierdź
+    Menu -> SortingCenter: reset()
+
+    SortingCenter -> ConveyorBelt: clear()
+
+    loop Dla każdej rampy
+        SortingCenter -> Ramp: clear()
+    end
+
+    SortingCenter --> Menu: Sukces
+    Menu --> Operator: Symulacja zresetowana
+
+else Operator anuluje
+    Operator -> Menu: Anuluj
+    Menu --> Operator: Powrót do menu
+end
+
+@enduml
